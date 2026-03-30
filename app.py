@@ -22,7 +22,7 @@ REMEMBER_ME_TIMEOUT_DAYS = 30
 db_config = {
     'host': 'localhost',
     'user': 'root',
-    'password': 'Rootpass',  # Change this to your MySQL password
+    'password': ' ',  # Change this to your MySQL password
     'database': 'college_management'
 }
 
