@@ -1,0 +1,132 @@
+{# Base Template - Layout for all pages #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}College Management System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-brand-icon">📚</div>
+                <div class="sidebar-brand-text">CMS</div>
+            </div>
+            <nav class="sidebar-nav">
+                <li class="nav-item">
+                    <a href="{{ url_for('dashboard') }}" class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">
+                        <i class="nav-icon fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('students') }}" class="nav-link {% if request.endpoint in ['students', 'add_student', 'edit_student'] %}active{% endif %}">
+                        <i class="nav-icon fas fa-users"></i>
+                        <span>Students</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('courses') }}" class="nav-link {% if request.endpoint in ['courses', 'add_course'] %}active{% endif %}">
+                        <i class="nav-icon fas fa-book"></i>
+                        <span>Courses</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('grades') }}" class="nav-link {% if request.endpoint in ['grades', 'add_grade'] %}active{% endif %}">
+                        <i class="nav-icon fas fa-star"></i>
+                        <span>Grades</span>
+                    </a>
+                </li>
+                <li class="nav-item nav-user-info">
+                    <span class="nav-user-label">
+                        <i class="nav-icon fas fa-user-shield"></i>
+                        {{ current_user.username }} ({{ current_user.role|capitalize }})
+                    </span>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('logout') }}" class="nav-link">
+                        <i class="nav-icon fas fa-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="content-wrapper">
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category if category != 'error' else 'error' }} fade-in">
+                                <strong>
+                                    {% if category == 'success' %}
+                                        ✓ Success:
+                                    {% elif category == 'error' %}
+                                        ✕ Error:
+                                    {% elif category == 'warning' %}
+                                        ⚠ Warning:
+                                    {% else %}
+                                        ℹ Info:
+                                    {% endif %}
+                                </strong>
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <!-- Page Content -->
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Simple form validation
+        document.addEventListener('DOMContentLoaded', function() {
+            const forms = document.querySelectorAll('form');
+            
+            forms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    const inputs = form.querySelectorAll('[required]');
+                    let isValid = true;
+                    
+                    inputs.forEach(input => {
+                        if (!input.value.trim()) {
+                            input.style.borderColor = '#ef4444';
+                            isValid = false;
+                        } else {
+                            input.style.borderColor = '#e2e8f0';
+                        }
+                    });
+                    
+                    if (!isValid) {
+                        e.preventDefault();
+                    }
+                });
+            });
+        });
+
+        // Close alerts after 5 seconds
+        document.addEventListener('DOMContentLoaded', function() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                setTimeout(() => {
+                    alert.style.opacity = '0';
+                    alert.style.transform = 'translateY(-10px)';
+                    setTimeout(() => {
+                        alert.remove();
+                    }, 300);
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>

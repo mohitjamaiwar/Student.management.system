@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - College Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="login-body">
+    <div class="login-shell">
+        <section class="login-panel fade-in">
+            <div class="login-brand">
+                <h1>College Management System</h1>
+                <p>Sign in to access students, courses, and grade management.</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category if category != 'error' else 'error' }}">
+                            <strong>
+                                {% if category == 'success' %}
+                                    ✓ Success:
+                                {% elif category == 'error' %}
+                                    ✕ Error:
+                                {% elif category == 'warning' %}
+                                    ⚠ Warning:
+                                {% else %}
+                                    ℹ Info:
+                                {% endif %}
+                            </strong>
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('login') }}" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input id="username" name="username" type="text" class="form-control" placeholder="Enter username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" class="form-control" placeholder="Enter password" required>
+                </div>
+
+                <label class="remember-me-row" for="remember_me">
+                    <input id="remember_me" name="remember_me" type="checkbox">
+                    <span>Remember me for 30 days</span>
+                </label>
+
+                <button type="submit" class="btn btn-primary login-submit">
+                    <i class="fas fa-right-to-bracket"></i>
+                    Login
+                </button>
+            </form>
+
+            <div class="login-hint">
+                <p>Default accounts: <strong>admin</strong>, <strong>staff1</strong>, <strong>student1</strong></p>
+                <p>Default password: <strong>password123</strong></p>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

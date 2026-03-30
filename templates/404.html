@@ -1,0 +1,20 @@
+{# 404 Error Page #}
+{% extends "base.html" %}
+
+{% block title %}Page Not Found - College Management System{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <div style="text-align: center; padding: 60px 20px;">
+        <div style="font-size: 120px; margin-bottom: 20px;">😕</div>
+        <h1 class="page-title" style="font-size: 48px; margin-bottom: 10px;">404</h1>
+        <h2 style="font-size: 28px; color: var(--text-light); margin-bottom: 20px;">Page Not Found</h2>
+        <p style="color: var(--text-light); font-size: 16px; margin-bottom: 30px;">
+            The page you're looking for doesn't exist or has been moved.
+        </p>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+            <i class="fas fa-home"></i> Return to Dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}

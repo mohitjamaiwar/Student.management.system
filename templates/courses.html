@@ -1,0 +1,94 @@
+{# Courses List Template #}
+{% extends "base.html" %}
+
+{% block title %}Courses - College Management System{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1 class="page-title">📚 Courses</h1>
+        <div class="btn-group">
+            {% if can_write %}
+            <a href="{{ url_for('add_course') }}" class="btn btn-primary">
+                <i class="fas fa-book-plus"></i> Add New Course
+            </a>
+            {% endif %}
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+        </div>
+    </div>
+
+    <!-- Courses Table -->
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-list"></i> All Courses
+        </div>
+        <div class="card-body">
+            {% if courses %}
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Course Code</th>
+                                <th>Course Name</th>
+                                <th>Instructor</th>
+                                <th>Credits</th>
+                                <th>Description</th>
+                                {% if can_write %}
+                                <th>Actions</th>
+                                {% endif %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for course in courses %}
+                            <tr>
+                                <td><strong>#{{ course.id }}</strong></td>
+                                <td>
+                                    <span class="badge badge-primary">{{ course.course_code }}</span>
+                                </td>
+                                <td><strong>{{ course.course_name }}</strong></td>
+                                <td>{{ course.instructor }}</td>
+                                <td>
+                                    <span class="badge badge-success">{{ course.credits }} Credits</span>
+                                </td>
+                                <td>{{ course.description[:60] }}{% if course.description|length > 60 %}...{% endif %}</td>
+                                {% if can_write %}
+                                <td>
+                                    <div class="action-buttons">
+                                        <a href="{{ url_for('delete_course', course_id=course.id) }}" 
+                                           class="btn btn-sm btn-danger" 
+                                           onclick="return confirm('Are you sure you want to delete this course?');">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </a>
+                                    </div>
+                                </td>
+                                {% endif %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-icon">📚</div>
+                    <div class="empty-state-title">No Courses Found</div>
+                    <div class="empty-state-description">Start by adding courses to the system.</div>
+                    {% if can_write %}
+                    <a href="{{ url_for('add_course') }}" class="btn btn-primary">
+                        <i class="fas fa-book-plus"></i> Add Course
+                    </a>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+        <div class="card-footer">
+            <p style="margin: 0; color: var(--text-light); font-size: 13px;">
+                <i class="fas fa-info-circle"></i> Total Courses: <strong>{{ courses|length }}</strong>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

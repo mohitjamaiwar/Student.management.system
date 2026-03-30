@@ -1,0 +1,80 @@
+{# Add Student Template #}
+{% extends "base.html" %}
+
+{% block title %}Add Student - College Management System{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1 class="page-title">➕ Add New Student</h1>
+    </div>
+
+    <!-- Form Card -->
+    <div class="card" style="max-width: 600px;">
+        <div class="card-header">
+            <i class="fas fa-user-plus"></i> Student Details
+        </div>
+        <form method="POST" action="{{ url_for('add_student') }}">
+            <div class="card-body">
+                <!-- Name Field -->
+                <div class="form-group">
+                    <label for="name">Full Name <span style="color: var(--danger-color);">*</span></label>
+                    <input type="text" id="name" name="name" class="form-control" 
+                           placeholder="Enter student's full name" required>
+                    <small style="color: var(--text-light);">Minimum 3 characters</small>
+                </div>
+
+                <!-- Email Field -->
+                <div class="form-group">
+                    <label for="email">Email Address <span style="color: var(--danger-color);">*</span></label>
+                    <input type="email" id="email" name="email" class="form-control" 
+                           placeholder="student@college.edu" required>
+                    <small style="color: var(--text-light);">Must be unique and valid format</small>
+                </div>
+
+                <!-- Phone Field -->
+                <div class="form-group">
+                    <label for="phone">Phone Number <span style="color: var(--danger-color);">*</span></label>
+                    <input type="tel" id="phone" name="phone" class="form-control" 
+                           placeholder="1234567890" maxlength="10" required>
+                    <small style="color: var(--text-light);">10 digits required</small>
+                </div>
+
+                <!-- Enrollment Date Field -->
+                <div class="form-group">
+                    <label for="enrollment_date">Enrollment Date <span style="color: var(--danger-color);">*</span></label>
+                    <input type="date" id="enrollment_date" name="enrollment_date" class="form-control" required>
+                </div>
+            </div>
+
+            <!-- Form Footer -->
+            <div class="card-footer">
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-success" style="flex: 1;">
+                        <i class="fas fa-save"></i> Add Student
+                    </button>
+                    <a href="{{ url_for('students') }}" class="btn btn-secondary" style="flex: 1;">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Form Tips -->
+    <div class="card" style="margin-top: 30px; max-width: 600px;">
+        <div class="card-header">
+            <i class="fas fa-lightbulb"></i> Form Tips
+        </div>
+        <div class="card-body">
+            <ul style="margin: 0; padding-left: 20px; color: var(--text-light);">
+                <li>All fields marked with <span style="color: var(--danger-color);">*</span> are required</li>
+                <li>Email must be unique - no two students can have the same email</li>
+                <li>Phone number must be exactly 10 digits</li>
+                <li>Enrollment date should be the date when the student joined</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

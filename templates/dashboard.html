@@ -1,0 +1,118 @@
+{# Dashboard Template #}
+{% extends "base.html" %}
+
+{% block title %}Dashboard - College Management System{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1 class="page-title">📊 Dashboard</h1>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Total Students</div>
+            <div class="stat-value">{{ total_students }}</div>
+        </div>
+        <div class="stat-card success">
+            <div class="stat-label">Total Courses</div>
+            <div class="stat-value">{{ total_courses }}</div>
+        </div>
+        <div class="stat-card success">
+            <div class="stat-label">Average Grade (GPA)</div>
+            <div class="stat-value">{{ "%.2f"|format(average_grade) }}</div>
+        </div>
+    </div>
+
+    <!-- Recent Results Table -->
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-table"></i> Recent Student Results
+        </div>
+        <div class="card-body">
+            {% if results %}
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Student Name</th>
+                                {% for subject in subjects %}
+                                <th>{{ subject.course_code }}</th>
+                                {% endfor %}
+                                <th>Average</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for result in results %}
+                            <tr>
+                                <td>#{{ result.student_id }}</td>
+                                <td>{{ result.student_name }}</td>
+                                {% for subject in subjects %}
+                                {% set mark_info = result.marks_by_subject.get(subject.id) %}
+                                <td>
+                                    {% if mark_info %}
+                                        <strong>{{ "%.2f"|format(mark_info.marks) }}</strong>
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+                                {% endfor %}
+                                <td>
+                                    {% if result.record_count > 0 %}
+                                        <span class="badge badge-success">{{ "%.2f"|format(result.average_marks) }}</span>
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-icon">📭</div>
+                    <div class="empty-state-title">No Results Yet</div>
+                    <div class="empty-state-description">Start by adding students, courses, and grades to see data here.</div>
+                </div>
+            {% endif %}
+        </div>
+        <div class="card-footer">
+            <p style="margin: 0; color: var(--text-light); font-size: 13px;">
+                Showing student-wise results with subject marks as columns
+            </p>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card" style="margin-top: 30px;">
+        <div class="card-header">
+            <i class="fas fa-bolt"></i> Quick Actions
+        </div>
+        <div class="card-body">
+            <div class="btn-group">
+                {% if can_write %}
+                <a href="{{ url_for('add_student') }}" class="btn btn-primary">
+                    <i class="fas fa-user-plus"></i> Add Student
+                </a>
+                <a href="{{ url_for('add_course') }}" class="btn btn-primary">
+                    <i class="fas fa-book-plus"></i> Add Course
+                </a>
+                <a href="{{ url_for('add_grade') }}" class="btn btn-primary">
+                    <i class="fas fa-star-plus"></i> Assign Grade
+                </a>
+                {% endif %}
+                <a href="{{ url_for('students') }}" class="btn btn-secondary">
+                    <i class="fas fa-users"></i> View Students
+                </a>
+                <a href="{{ url_for('grades') }}" class="btn btn-secondary">
+                    <i class="fas fa-list"></i> View All Grades
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

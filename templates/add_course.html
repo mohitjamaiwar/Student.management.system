@@ -1,0 +1,90 @@
+{# Add Course Template #}
+{% extends "base.html" %}
+
+{% block title %}Add Course - College Management System{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1 class="page-title">➕ Add New Course</h1>
+    </div>
+
+    <!-- Form Card -->
+    <div class="card" style="max-width: 600px;">
+        <div class="card-header">
+            <i class="fas fa-book-plus"></i> Course Details
+        </div>
+        <form method="POST" action="{{ url_for('add_course') }}">
+            <div class="card-body">
+                <!-- Course Code Field -->
+                <div class="form-group">
+                    <label for="course_code">Course Code <span style="color: var(--danger-color);">*</span></label>
+                    <input type="text" id="course_code" name="course_code" class="form-control" 
+                           placeholder="e.g., CS101" maxlength="50" required>
+                    <small style="color: var(--text-light);">Unique identifier for the course (e.g., CS101)</small>
+                </div>
+
+                <!-- Course Name Field -->
+                <div class="form-group">
+                    <label for="course_name">Course Name <span style="color: var(--danger-color);">*</span></label>
+                    <input type="text" id="course_name" name="course_name" class="form-control" 
+                           placeholder="e.g., Introduction to Programming" required>
+                    <small style="color: var(--text-light);">Full name of the course</small>
+                </div>
+
+                <!-- Instructor Field -->
+                <div class="form-group">
+                    <label for="instructor">Instructor Name <span style="color: var(--danger-color);">*</span></label>
+                    <input type="text" id="instructor" name="instructor" class="form-control" 
+                           placeholder="e.g., Dr. Smith" required>
+                    <small style="color: var(--text-light);">Full name of the course instructor</small>
+                </div>
+
+                <!-- Credits Field -->
+                <div class="form-group">
+                    <label for="credits">Credits <span style="color: var(--danger-color);">*</span></label>
+                    <input type="number" id="credits" name="credits" class="form-control" 
+                           placeholder="e.g., 3" min="1" max="5" required>
+                    <small style="color: var(--text-light);">Number of credits (1-5)</small>
+                </div>
+
+                <!-- Description Field -->
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" class="form-control" 
+                              placeholder="Brief description of the course..."></textarea>
+                    <small style="color: var(--text-light);">Optional course description</small>
+                </div>
+            </div>
+
+            <!-- Form Footer -->
+            <div class="card-footer">
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-success" style="flex: 1;">
+                        <i class="fas fa-save"></i> Add Course
+                    </button>
+                    <a href="{{ url_for('courses') }}" class="btn btn-secondary" style="flex: 1;">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Form Tips -->
+    <div class="card" style="margin-top: 30px; max-width: 600px;">
+        <div class="card-header">
+            <i class="fas fa-lightbulb"></i> Form Tips
+        </div>
+        <div class="card-body">
+            <ul style="margin: 0; padding-left: 20px; color: var(--text-light);">
+                <li>Course Code must be unique and will be used to identify the course</li>
+                <li>Credits should typically be between 1-5 for undergraduate courses</li>
+                <li>Course Name should be descriptive and meaningful</li>
+                <li>Description is optional but helpful for understanding course content</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

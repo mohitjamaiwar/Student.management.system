@@ -1,0 +1,121 @@
+{# Grades List Template #}
+{% extends "base.html" %}
+
+{% block title %}Grades - College Management System{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1 class="page-title">⭐ Grades</h1>
+        <div class="btn-group">
+            {% if can_write %}
+            <a href="{{ url_for('add_grade') }}" class="btn btn-primary">
+                <i class="fas fa-star-plus"></i> Assign Grade
+            </a>
+            {% endif %}
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+        </div>
+    </div>
+
+    <!-- Grades Table -->
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-list"></i> Subject-wise Result Sheet
+        </div>
+        <div class="card-body">
+            {% if results %}
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Student Name</th>
+                                {% for subject in subjects %}
+                                <th>{{ subject.course_code }}</th>
+                                {% endfor %}
+                                <th>Average</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for result in results %}
+                            <tr>
+                                <td><strong>#{{ result.student_id }}</strong></td>
+                                <td><strong>{{ result.student_name }}</strong></td>
+                                {% for subject in subjects %}
+                                {% set mark_info = result.marks_by_subject.get(subject.id) %}
+                                <td>
+                                    {% if mark_info %}
+                                        <strong>{{ "%.2f"|format(mark_info.marks) }}</strong>
+                                        <span class="badge grade-{{ mark_info.grade|lower }}">{{ mark_info.grade }}</span>
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+                                {% endfor %}
+                                <td>
+                                    {% if result.record_count > 0 %}
+                                        <span class="badge badge-success">{{ "%.2f"|format(result.average_marks) }}</span>
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-icon">⭐</div>
+                    <div class="empty-state-title">No Grades Assigned</div>
+                    <div class="empty-state-description">Start by assigning marks to students.</div>
+                    {% if can_write %}
+                    <a href="{{ url_for('add_grade') }}" class="btn btn-primary">
+                        <i class="fas fa-star-plus"></i> Assign Grade
+                    </a>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+        <div class="card-footer">
+            <p style="margin: 0; color: var(--text-light); font-size: 13px;">
+                <i class="fas fa-info-circle"></i> Total Students in Result Sheet: <strong>{{ results|length }}</strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- Grade Scale Info -->
+    <div class="card" style="margin-top: 30px;">
+        <div class="card-header">
+            <i class="fas fa-chart-bar"></i> Grading Scale
+        </div>
+        <div class="card-body">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                <div style="padding: 15px; background: linear-gradient(135deg, #d1fae5 0%, #d1fae5 100%); border-radius: 8px;">
+                    <strong style="color: #065f46;">Grade A</strong>
+                    <p style="margin: 5px 0 0 0; color: #065f46;">90 - 100 marks</p>
+                </div>
+                <div style="padding: 15px; background: linear-gradient(135deg, #dbeafe 0%, #dbeafe 100%); border-radius: 8px;">
+                    <strong style="color: #0c4a6e;">Grade B</strong>
+                    <p style="margin: 5px 0 0 0; color: #0c4a6e;">75 - 89 marks</p>
+                </div>
+                <div style="padding: 15px; background: linear-gradient(135deg, #fed7aa 0%, #fed7aa 100%); border-radius: 8px;">
+                    <strong style="color: #92400e;">Grade C</strong>
+                    <p style="margin: 5px 0 0 0; color: #92400e;">60 - 74 marks</p>
+                </div>
+                <div style="padding: 15px; background: linear-gradient(135deg, #fecaca 0%, #fecaca 100%); border-radius: 8px;">
+                    <strong style="color: #7f1d1d;">Grade D</strong>
+                    <p style="margin: 5px 0 0 0; color: #7f1d1d;">50 - 59 marks</p>
+                </div>
+                <div style="padding: 15px; background: linear-gradient(135deg, #fee2e2 0%, #fee2e2 100%); border-radius: 8px;">
+                    <strong style="color: #7f1d1d;">Grade F</strong>
+                    <p style="margin: 5px 0 0 0; color: #7f1d1d;">Below 50 marks</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

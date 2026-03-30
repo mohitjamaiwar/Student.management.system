@@ -1,0 +1,100 @@
+{# index.html - Simple Dashboard Index Page #}
+{# This file extends base.html and displays the dashboard #}
+{% extends "base.html" %}
+
+{% block title %}Dashboard - College Management System{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1 class="page-title">📊 Dashboard</h1>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Total Students</div>
+            <div class="stat-value">{{ total_students }}</div>
+        </div>
+        <div class="stat-card success">
+            <div class="stat-label">Total Courses</div>
+            <div class="stat-value">{{ total_courses }}</div>
+        </div>
+        <div class="stat-card success">
+            <div class="stat-label">Average Grade (GPA)</div>
+            <div class="stat-value">{{ "%.2f"|format(average_grade) }}</div>
+        </div>
+    </div>
+
+    <!-- Recent Results Table -->
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-table"></i> Recent Student Results
+        </div>
+        <div class="card-body">
+            {% if results %}
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Student Name</th>
+                                <th>Course</th>
+                                <th>Marks</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for result in results %}
+                            <tr>
+                                <td>#{{ result.student_id }}</td>
+                                <td>{{ result.name }}</td>
+                                <td>{{ result.course_name }}</td>
+                                <td>
+                                    <strong>{{ "%.2f"|format(result.marks) }}/100</strong>
+                                </td>
+                                <td>
+                                    <span class="badge grade-{{ result.grade|lower }}">{{ result.grade }}</span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-icon">📭</div>
+                    <div class="empty-state-title">No Results Yet</div>
+                    <div class="empty-state-description">Start by adding students, courses, and grades to see data here.</div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Welcome Section -->
+    <div class="card" style="margin-top: 30px;">
+        <div class="card-header">
+            <i class="fas fa-star"></i> Welcome to College Management System
+        </div>
+        <div class="card-body">
+            <p style="color: var(--text-light); line-height: 1.8;">
+                This is a professional College Management System built with <strong>Flask</strong>, <strong>MySQL</strong>, and <strong>Jinja2</strong> templating.
+                Use the sidebar navigation to manage students, courses, and grades.
+            </p>
+            <br>
+            <div class="btn-group">
+                <a href="{{ url_for('students') }}" class="btn btn-primary">
+                    <i class="fas fa-users"></i> View Students
+                </a>
+                <a href="{{ url_for('courses') }}" class="btn btn-primary">
+                    <i class="fas fa-book"></i> View Courses
+                </a>
+                <a href="{{ url_for('grades') }}" class="btn btn-primary">
+                    <i class="fas fa-star"></i> View Grades
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
